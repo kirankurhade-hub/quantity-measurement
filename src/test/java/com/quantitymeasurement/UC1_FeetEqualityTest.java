@@ -18,51 +18,51 @@ class UC1_FeetEqualityTest {
     @Test
     @DisplayName("Same value same unit should be equal")
     void sameValueSameUnit_shouldBeEqual() {
-        Quantity a = new Quantity(1.0, LengthUnit.FEET);
-        Quantity b = new Quantity(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> a = new Quantity<>(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> b = new Quantity<>(1.0, LengthUnit.FEET);
         assertEquals(a, b);
     }
 
     @Test
     @DisplayName("Different values should not be equal")
     void differentValues_shouldNotBeEqual() {
-        Quantity a = new Quantity(1.0, LengthUnit.FEET);
-        Quantity b = new Quantity(2.0, LengthUnit.FEET);
+        Quantity<LengthUnit> a = new Quantity<>(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> b = new Quantity<>(2.0, LengthUnit.FEET);
         assertNotEquals(a, b);
     }
 
     @Test
     @DisplayName("Floating-point identical values should be equal")
     void floatingPointSameValue_shouldBeEqual() {
-        Quantity a = new Quantity(1.0, LengthUnit.FEET);
-        Quantity b = new Quantity(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> a = new Quantity<>(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> b = new Quantity<>(1.0, LengthUnit.FEET);
         assertEquals(a, b);
     }
 
     @Test
     @DisplayName("Null unit should throw QuantityException")
     void nullUnit_shouldThrowException() {
-        assertThrows(QuantityException.class, () -> new Quantity(1.0, null));
+        assertThrows(QuantityException.class, () -> new Quantity<>(1.0, null));
     }
 
     @Test
     @DisplayName("Quantity compared to null should not be equal")
     void compareWithNull_shouldNotBeEqual() {
-        Quantity a = new Quantity(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> a = new Quantity<>(1.0, LengthUnit.FEET);
         assertNotEquals(null, a);
     }
 
     @Test
     @DisplayName("Quantity compared to different type should not be equal")
     void compareWithString_shouldNotBeEqual() {
-        Quantity a = new Quantity(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> a = new Quantity<>(1.0, LengthUnit.FEET);
         assertNotEquals("1.0 FEET", a);
     }
 
     @Test
     @DisplayName("Same object reference should be equal (reflexive)")
     void sameReference_shouldBeEqual() {
-        Quantity a = new Quantity(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> a = new Quantity<>(1.0, LengthUnit.FEET);
         assertEquals(a, a);
     }
 }
