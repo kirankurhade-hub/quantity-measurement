@@ -2,9 +2,12 @@ package com.quantitymeasurement.domain.unit;
 
 /**
  * Supported length units. Each constant stores a conversion factor to inches
- * (the base unit) enabling cross-unit equality comparisons.
+ * (the base unit) enabling cross-unit equality and arithmetic.
+ * <p>
+ * Implements {@link IMeasurable} so the generic {@code Quantity<LengthUnit>}
+ * can be used without any length-specific logic in {@code Quantity} itself.
  */
-public enum LengthUnit {
+public enum LengthUnit implements IMeasurable {
 
     INCH(1.0),
     FEET(12.0);
@@ -15,13 +18,18 @@ public enum LengthUnit {
         this.inchFactor = inchFactor;
     }
 
-    /** Converts a value in this unit to inches. */
-    public double toInches(double value) {
+    @Override
+    public double toBase(double value) {
         return value * inchFactor;
     }
 
-    /** Converts an inch value back to this unit. */
-    public double fromInches(double inches) {
-        return inches / inchFactor;
+    @Override
+    public double fromBase(double baseValue) {
+        return baseValue / inchFactor;
+    }
+
+    @Override
+    public String getCategory() {
+        return "LENGTH";
     }
 }
