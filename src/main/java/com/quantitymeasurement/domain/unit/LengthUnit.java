@@ -1,16 +1,17 @@
 package com.quantitymeasurement.domain.unit;
 
 /**
- * Supported length units. Each constant stores a conversion factor to inches
- * (the base unit) enabling cross-unit equality and arithmetic.
+ * Supported length units. Each constant stores its conversion factor to inches
+ * (the base unit), enabling cross-unit equality and arithmetic.
  * <p>
- * Implements {@link IMeasurable} so the generic {@code Quantity<LengthUnit>}
- * can be used without any length-specific logic in {@code Quantity} itself.
+ * UC4: Extended with YARD and CENTIMETER for broader unit coverage.
  */
 public enum LengthUnit implements IMeasurable {
 
     INCH(1.0),
-    FEET(12.0);
+    FEET(12.0),
+    YARD(36.0),
+    CENTIMETER(0.393701);   // 1 cm = 0.393701 inches
 
     private final double inchFactor;
 
