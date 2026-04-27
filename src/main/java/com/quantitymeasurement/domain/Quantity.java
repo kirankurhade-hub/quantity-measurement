@@ -7,9 +7,7 @@ import java.util.Objects;
 
 /**
  * Generic, immutable value object representing a measurement in any unit category.
- * <p>
- * The type parameter {@code U} is bounded by {@link IMeasurable} so that
- * one class handles LENGTH, WEIGHT, VOLUME, TEMPERATURE without duplication (DRY).
+ * UC5: Added {@link #convertTo(IMeasurable)} for unit-to-unit conversion.
  *
  * @param <U> the unit enum type (must implement {@link IMeasurable})
  */
@@ -29,10 +27,19 @@ public class Quantity<U extends IMeasurable> {
     public double getValue() { return value; }
     public U getUnit()       { return unit; }
 
+    // ── UC5: Unit-to-unit conversion ─────────────────────────────────────────
+
     /**
-     * Two quantities are equal when they represent the same physical magnitude,
-     * compared in the base unit within floating-point tolerance.
+     * Returns a new Quantity with the same physical magnitude expressed in targetUnit.
+     * The original instance is never mutated (immutability).
      */
+    public Quantity<U> convertTo(U targetUnit) {
+        if (!unit.getCategory().equals(targetUnit.getCategory()))
+            throw new QuantityException("Cannot convert between different categories");
+        double baseValue = unit.toBase(value);
+        return new Quantity<>(targetUnit.fromBase(baseValue), targetUnit);
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
