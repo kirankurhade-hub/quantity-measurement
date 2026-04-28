@@ -7,7 +7,8 @@ import java.util.Objects;
 
 /**
  * Generic, immutable value object representing a measurement in any unit category.
- * UC5: Added {@link #convertTo(IMeasurable)} for unit-to-unit conversion.
+ * UC5: convertTo() — unit-to-unit conversion.
+ * UC6: add() — addition of two quantities normalised through the base unit.
  *
  * @param <U> the unit enum type (must implement {@link IMeasurable})
  */
@@ -27,17 +28,31 @@ public class Quantity<U extends IMeasurable> {
     public double getValue() { return value; }
     public U getUnit()       { return unit; }
 
-    // ── UC5: Unit-to-unit conversion ─────────────────────────────────────────
+    // ── UC5: Conversion ───────────────────────────────────────────────────────
+
+    public Quantity<U> convertTo(U targetUnit) {
+        validateSameCategory(targetUnit);
+        return new Quantity<>(targetUnit.fromBase(unit.toBase(value)), targetUnit);
+    }
+
+    // ── UC6: Addition ─────────────────────────────────────────────────────────
 
     /**
-     * Returns a new Quantity with the same physical magnitude expressed in targetUnit.
-     * The original instance is never mutated (immutability).
+     * Adds two quantities by normalising both to the base unit and expressing
+     * the result in this quantity's unit.
      */
-    public Quantity<U> convertTo(U targetUnit) {
-        if (!unit.getCategory().equals(targetUnit.getCategory()))
-            throw new QuantityException("Cannot convert between different categories");
-        double baseValue = unit.toBase(value);
-        return new Quantity<>(targetUnit.fromBase(baseValue), targetUnit);
+    public Quantity<U> add(Quantity<U> other) {
+        validateSameCategory(other.unit);
+        double resultBase = unit.toBase(value) + other.unit.toBase(other.value);
+        return new Quantity<>(unit.fromBase(resultBase), unit);
+    }
+
+    // ── Validation ────────────────────────────────────────────────────────────
+
+    private void validateSameCategory(IMeasurable other) {
+        if (!unit.getCategory().equals(other.getCategory()))
+            throw new QuantityException(
+                "Category mismatch: " + unit.getCategory() + " vs " + other.getCategory());
     }
 
     @Override
